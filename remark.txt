@@ -1,0 +1,28 @@
+name: 部署網頁到學校 FTP 主機
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  web-deploy:
+    name: FTP 部署作業
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 同步檔案至學校 FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: web3.nutc.edu.tw
+          port: 21
+          username: s3311531044
+          password: ${{ secrets.FTP_PASSWORD }}
+          # 關鍵：指定將專案檔案自動上傳到學校主機的 public_html 資料夾內部
+          server-dir: /public_html/
+
+git config --global user.email skyknigoo@gmail.com 
+git config --global user.name MoTang
+
+
